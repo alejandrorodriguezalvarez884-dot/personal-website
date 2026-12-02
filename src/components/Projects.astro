@@ -30,6 +30,11 @@ import { projects, upcomingProjects } from "../data/profile";
 									In progress
 								</span>
 							)}
+							{project.status === "paused" && (
+								<span class="rounded-full bg-stone-200 px-2.5 py-0.5 text-xs font-medium text-stone-600">
+									Paused
+								</span>
+							)}
 							<span class="text-xs text-stone-400 sm:text-sm">{project.period}</span>
 						</div>
 

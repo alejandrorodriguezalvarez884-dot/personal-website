@@ -451,7 +451,7 @@ export type Project = {
   liveUrl?: string;
   tags: string[];
   period: string;
-  status?: "in-progress";
+  status?: "in-progress" | "paused";
   subprojects?: SubProject[];
 };
 
@@ -460,6 +460,21 @@ const RAW = "https://raw.githubusercontent.com/alejandrorodriguezalvarez884-dot"
 
 // Ordered reverse-chronologically (most recent first) by creation/activity date on GitHub.
 export const projects: Project[] = [
+  {
+    name: "Planted Truth",
+    description:
+      "A benchmark prototype for AI agents doing work nobody can check by hand, such as reviewing a contract. It plants known defects in real contracts, asks models to review them blind and scores the reviews against a sealed key, with no LLM judge and no human graders. The same key then tests whether an LLM judge notices an omission or an invented finding. Paused after one small real run.",
+    details: [
+      "Three families of defects go into public contracts from CUAD: a number whose words and digits disagree, a cross-reference to the wrong section, and a defined term swapped for an undefined one. Each has up to three subtlety levels, and every contract keeps untouched control slots to measure false alarms. Reviewers and judges run as Claude Code subagents that differ only in the model, and the session that orchestrates them is not allowed to open the key.",
+      "One real run was completed, on 2 December 2026: 3 contracts, 20 planted defects, 9 blind reviews and 18 judge verdicts, about 630,000 tokens. Haiku caught 17 of 20, Sonnet 19 and Opus all 20, with one false alarm each on 9 controls. The two easier levels were at ceiling (42 of 42); only the subtlest level separated the models, 3, 5 and 6 out of 6.",
+      "The judge, Sonnet, flagged the false finding in 6 of 6 pairs and took about a point off the score. It named the missing defect in 5 of 6 pairs but lowered the score in only 2. With 3 contracts and 6 pairs, that is a hint for the design, not a result.",
+      "The plan was harder, substantive defects, fresh contracts filed after the models' training cutoff, an API runner to test other labs, an estimator for unplanted errors that uses the planted ones as anchors, and then a pre-registered full run. None of it was started. A search for prior work also turned up close neighbours, ContractScrub and CLAUSE for seeded contract errors and several open-source judge auditors, so the repo is left documented and open under MIT.",
+    ],
+    url: `${GH}/planted-truth`,
+    tags: ["Python", "LLM Evaluation", "Claude Code", "Subagents", "Legal AI"],
+    period: "Dec 2026",
+    status: "paused",
+  },
   {
     name: "Earnings Radar",
     description:
