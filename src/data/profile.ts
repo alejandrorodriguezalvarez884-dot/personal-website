@@ -461,6 +461,22 @@ const RAW = "https://raw.githubusercontent.com/alejandrorodriguezalvarez884-dot"
 // Ordered reverse-chronologically (most recent first) by creation/activity date on GitHub.
 export const projects: Project[] = [
   {
+    name: "Model Genealogy",
+    description:
+      "A DNA test for AI models. Given a set of Hugging Face models, it works out who descends from whom (base model, fine-tune, quantization, merge of several parents) by looking only at the weights, without trusting the model card, and draws the result as an interactive family tree.",
+    details: [
+      "It reads about 0.2% of each file over HTTP Range requests (31 MB of a 14.5 GB Mistral-7B) and keeps that sample as a cached fingerprint, so a whole family fits on a laptop. Related models sit close together in weight space; merges are found geometrically, as models that lie between their parents or take each value from one of them, and each parent's share is estimated layer by layer.",
+      "On a 38-model Mistral-7B family it gets the direct parent right for 31 of 33 models, against 22 of 33 for the card's own base_model tag, and detects all 10 merges with no false ones. The method was tuned on that family; on a Qwen2.5-0.5B family it had not seen it gets 13 of 17, below the card's 16 of 17, and the README reports both. The two Mistral misses are models whose weights contradict what their card declares.",
+    ],
+    image: `${RAW}/model-genealogy/main/docs/img/showcase.png`,
+    imageAlt:
+      "Radial family tree of the Mistral-7B models: the original model in the center, fine-tunes, merges and quantizations around it, with headline accuracy figures above",
+    url: `${GH}/model-genealogy`,
+    liveUrl: "https://alejandrorodriguezalvarez884-dot.github.io/model-genealogy/",
+    tags: ["Python", "Hugging Face", "safetensors", "GGUF", "Model merging", "Visualization"],
+    period: "Dec 2026",
+  },
+  {
     name: "Planted Truth",
     description:
       "A benchmark prototype for AI agents doing work nobody can check by hand, such as reviewing a contract. It plants known defects in real contracts, asks models to review them blind and scores the reviews against a sealed key, with no LLM judge and no human graders. The same key then tests whether an LLM judge notices an omission or an invented finding. Paused after one small real run.",
