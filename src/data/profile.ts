@@ -77,6 +77,23 @@ export type Product = {
 // Live products with their own domain and real users, shown right after the hero.
 export const products: Product[] = [
   {
+    name: "Tizabar",
+    tagline: "A WhatsApp assistant for bars and restaurants",
+    description:
+      "Bar owners send a photo of each supplier's delivery note over WhatsApp. Tizabar reads it, keeps the price history, and tells them within a minute when a supplier has raised a price: by how much, since when and what it costs them a month. It also answers questions about their spending, sends a weekly summary every Monday, and in the Pro plan works out what each drink and dish costs and earns. Plans from €10 a month, with a 14-day free trial.",
+    highlights: [
+      "No app to install: everything happens in WhatsApp",
+      "Asks the owner when a line is hard to read instead of guessing a price",
+      "Keeps each bar's menu website up to date from a WhatsApp message",
+    ],
+    url: "https://tizabar.app/",
+    domain: "tizabar.app",
+    image: "/products/tizabar.png",
+    imageAlt: "Tizabar home page: \"Tu bar, al día y bajo control.\", with the services it helps bars with",
+    tags: ["Claude API", "WhatsApp", "FastAPI", "PostgreSQL", "Stripe", "Docker"],
+    language: "Spanish",
+  },
+  {
     name: "SharedBrain",
     tagline: "One memory for Claude Code across all your projects",
     description:
