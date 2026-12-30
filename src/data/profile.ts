@@ -67,6 +67,8 @@ export type Product = {
   url: string;
   // Shown on the link instead of the full URL.
   domain: string;
+  // Instagram username of the product's own account, without the @, when it has one.
+  instagram?: string;
   image: string;
   imageAlt: string;
   tags: string[];
@@ -121,6 +123,7 @@ export const products: Product[] = [
     ],
     url: "https://wyncall.com/en",
     domain: "wyncall.com",
+    instagram: "wyncall.ai",
     image: "/products/wyncall.png",
     imageAlt: "Wyncall home page: \"The AI that calls your patients to bring them back\", specialists in private clinics",
     tags: ["Claude API", "Twilio", "ElevenLabs", "FastAPI", "Next.js", "Cloud Run"],
@@ -137,6 +140,7 @@ export const products: Product[] = [
     ],
     url: "https://themarkethub.app/",
     domain: "themarkethub.app",
+    instagram: "the_market_hub_app",
     image: "/products/markethub.png",
     imageAlt: "The Market Hub home page: \"Your portfolio, powered by AI\", with buttons to open My Hub and explore the five AI tools",
     tags: ["Claude API", "FastAPI", "Astro", "Firestore", "React Native", "Cloud Run"],
