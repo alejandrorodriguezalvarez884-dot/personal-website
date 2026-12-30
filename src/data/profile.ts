@@ -90,6 +90,7 @@ export const products: Product[] = [
     ],
     url: "https://tizabar.app/",
     domain: "tizabar.app",
+    instagram: "tizabar",
     image: "/products/tizabar.png",
     imageAlt: "Tizabar home page: \"Tu bar, al día y bajo control.\", with the services it helps bars with",
     tags: ["Claude API", "WhatsApp", "FastAPI", "PostgreSQL", "Stripe", "Docker"],
