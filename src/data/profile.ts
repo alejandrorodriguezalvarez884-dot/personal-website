@@ -683,9 +683,16 @@ const find = <T>(items: T[], match: (item: T) => boolean): T => {
   return item;
 };
 
-// One of each, on the home page; everything else lives on its own page. URLs come from the
+// A few picks of each kind, on the home page; everything else lives on its own page. URLs come from the
 // entries above so they never drift apart.
 export const highlights: Highlight[] = [
+  {
+    kind: "Product",
+    title: "Tizabar",
+    description: "A WhatsApp assistant for bars: it reads a photo of each delivery note and warns the owner when a supplier raises a price.",
+    url: find(products, (p) => p.name === "Tizabar").url,
+    more: { href: "/products/", label: "See more products" },
+  },
   {
     kind: "Product",
     title: "Wyncall",
